@@ -10,6 +10,7 @@ Every input can be connected to any property of the circle or its animation.
 | File | What it is | Who edits it |
 |---|---|---|
 | `steps/step1.js` … `steps/step12.js` | One p5.js sketch per workshop step (step 10: `PROPS`, the drawing, the animation) | Everyone — this is the canvas |
+| `sketches/button.html` | A standalone sketch on one page: the real button makes a circle grow. Open `http://<pi>:8000/sketches/button.html` | Everyone — a starting point to copy and change |
 | `steps.js` | The list of steps and the step buttons | Add a step here |
 | `controls.js` | The simulated sensors and the panel | Add inputs here |
 | `hardware.js` | WebSocket connection to real hardware | Set hardware ranges in `HW_RANGES` |

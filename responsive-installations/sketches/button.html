@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Button → circle</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.1/p5.min.js"></script>
+  <style>body { margin: 0; overflow: hidden; }</style>
+</head>
+<body>
+<script>
+// BUTTON → CIRCLE
+// Press the button on the Raspberry Pi and the circle grows and changes colour.
+//
+// The Pi (pi_bridge.py) sends a message about 30 times a second, like this:
+//   {"button": 1, "proximity": 37.5, "light": 0.6}
+// "button" is 1 while the button is held down, and 0 when it isn't.
+//
+// Open this page from the Pi:   http://raspberrypi.local:8000/sketches/button.html
+// No Pi? Run test_server.py on your computer: it presses a pretend button every 4 seconds.
+
+let socket;              // the connection to the Pi
+let pressed = false;     // is the button held down right now?
+let connectionText = 'Not connected';
+let addressBox;          // where you type the Pi's address
+
+
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+
+  // A box with the Pi's address, and a button to connect to it
+  addressBox = createInput(piAddress());
+  addressBox.position(10, 10);
+  addressBox.size(220);
+  const connectButton = createButton('Connect');
+  connectButton.position(250, 10);
+  connectButton.mousePressed(connect);
+
+  connect();
+}
+
+
+function draw() {
+  background(20);
+
+  // Not pressed: a small blue circle
+  let r = 48;
+  let g = 177;
+  let b = 242;
+  let a = 255;
+  let diameter = 200;
+
+  // Pressed: a big orange circle
+  if (pressed) {
+    r = 255;
+    g = 122;
+    b = 69;
+    diameter = 400;
+  }
+
+  noStroke();
+  fill(r, g, b, a);
+  circle(width / 2, height / 2, diameter);
+
+  // Show whether we're connected, at the bottom of the screen
+  fill(200);
+  textSize(16);
+  text(connectionText, 10, height - 16);
+}
+
+
+// Connect to the address in the box
+function connect() {
+  if (socket) {
+    socket.onclose = null;    // we're closing it on purpose, so don't say "Not connected"
+    socket.close();
+  }
+  connectionText = 'Connecting…';
+  socket = new WebSocket(addressBox.value());
+
+  socket.onopen = () => {
+    connectionText = 'Connected to ' + addressBox.value();
+  };
+  socket.onclose = () => {
+    connectionText = 'Not connected. Check the address, then press Connect.';
+    pressed = false;
+  };
+
+  // Each message from the Pi
+  socket.onmessage = (event) => {
+    const reading = JSON.parse(event.data);
+    if ('button' in reading) {
+      pressed = reading.button === 1;
+    }
+  };
+}
+
+
+// The page and the Pi usually live on the same computer, so guess its address.
+// Opened as a file (no address)? Then try this computer: test_server.py.
+function piAddress() {
+  const host = location.hostname || 'localhost';
+  return 'ws://' + host + ':8765';
+}
+
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+}
+</script>
+</body>
+</html>
