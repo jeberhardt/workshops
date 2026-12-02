@@ -15,7 +15,7 @@
 
    The workshop slides are in the same menu. Each slide is a page in
    slides/ (slides/cover.html, …), shown in place of the canvas.
-   Slides keep their own numbers (Slide 1–34, as in the deck), so the
+   Slides keep their own numbers (Slide 1–36, as in the deck), so the
    step numbers don't change. Open one with ?slide=cover.
    ORDER says where each slide and step goes in the menu and for ‹ ›.
 
@@ -82,6 +82,7 @@ const SLIDES = [
   { id: 'inputs-overview', title: 'Inputs' },
   { id: 'outputs-overview', title: 'Outputs' },
   { id: 'breadboard', title: 'How a breadboard connects' },
+  { id: 'pins', title: 'How the pins are numbered' },
   { id: 'rails', title: 'Power and ground go to the rails' },
   { id: 'button', title: 'Part 2 · Wire a button' },
   { id: 'button-pin', title: 'Use a different pin' },
@@ -115,7 +116,7 @@ const ORDER = [
   'cover', 'agenda', 'why', 'in-out', 'stack', 'kit', 'inputs-overview', 'outputs-overview',
   'steps/step1.js', 'steps/step2.js', 'steps/step3.js', 'steps/step4.js', 'steps/step5.js',
   'steps/step6.js', 'steps/step7.js', 'steps/step8.js', 'steps/step9.js',
-  'setup', 'breadboard', 'rails', 'button', 'button-pin', 'wire-proximity', 'wire-light', 'bridge', 'sketch',
+  'setup', 'breadboard', 'pins', 'rails', 'button', 'button-pin', 'wire-proximity', 'wire-light', 'bridge', 'sketch',
   'steps/step11.js',
   'fullscreen', 'break', 'inputs', 'proximity', 'smoothing', 'smoothing-code', 'inputs-more',
   'outputs', 'led', 'haptic',
